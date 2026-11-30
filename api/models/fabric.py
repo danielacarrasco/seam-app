@@ -32,7 +32,7 @@ class Fabric(Base):
     opacity = Column(String(40))
     care_instructions = Column(Text)
     source_store = Column(String(200))
-    cost = Column(Float)
+    cost = Column(String(80))
     date_acquired = Column(Date)
     suitable_garment_types = Column(JSON, default=list)
     notes = Column(Text)
