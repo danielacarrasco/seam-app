@@ -5,7 +5,7 @@
   <h1 class="page-title">Add a pattern</h1>
   <form method="post" action="{{ url_for('patterns.create') }}" class="form" enctype="multipart/form-data">
     <div class="form__field">
-      <label class="form__label">Envelope image</label>
+      <span class="form__label">Envelope image</span>
       <div class="photo-upload">
         <input type="file" name="image" id="image" accept="image/*" class="photo-upload__input" aria-label="Envelope image" />
         <label for="image" class="photo-upload__label">Tap to add envelope image</label>
