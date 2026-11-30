@@ -5,7 +5,7 @@
   <h1 class="page-title">Archive a make</h1>
   <form method="post" action="{{ url_for('makes.create') }}" class="form" enctype="multipart/form-data">
     <div class="form__field">
-      <label class="form__label">Photos</label>
+      <span class="form__label">Photos</span>
       <div class="photo-upload">
         <input type="file" name="photos" id="photos" accept="image/*" multiple class="photo-upload__input" aria-label="Photos" />
         <label for="photos" class="photo-upload__label">Add photos (select multiple)</label>
