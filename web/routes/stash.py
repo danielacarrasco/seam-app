@@ -74,7 +74,11 @@ def create():
             "success",
         )
         return redirect(url_for("stash.detail", fabric_id=fabric.get("id")))
-    flash("Something went wrong. Please try again.", "error")
+    try:
+        detail = resp.json()
+    except Exception:
+        detail = resp.text[:300]
+    flash(f"API error {resp.status_code}: {detail}", "error")
     return redirect(url_for("stash.new"))
 
 
