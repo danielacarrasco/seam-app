@@ -16,7 +16,7 @@ class FabricBase(BaseModel):
     opacity: Optional[str] = None
     care_instructions: Optional[str] = None
     source_store: Optional[str] = None
-    cost: Optional[float] = None
+    cost: Optional[str] = None
     date_acquired: Optional[date] = None
     suitable_garment_types: Optional[List[str]] = None
     notes: Optional[str] = None
@@ -67,7 +67,7 @@ class FabricRead(BaseModel):
     opacity: Optional[str] = None
     care_instructions: Optional[str] = None
     source_store: Optional[str] = None
-    cost: Optional[float] = None
+    cost: Optional[str] = None
     date_acquired: Optional[date] = None
     suitable_garment_types: List[str] = Field(default_factory=list)
     notes: Optional[str] = None
