@@ -26,7 +26,7 @@ def generate_fashion_sketch(prompt: str) -> bytes:
             detail="The openai package is not installed on the server.",
         ) from exc
 
-    model = os.getenv("OPENAI_IMAGE_MODEL", "gpt-image-1")
+    model = os.getenv("OPENAI_IMAGE_MODEL", "dall-e-2")
     size = os.getenv("OPENAI_IMAGE_SIZE", "1024x1024")
 
     try:
