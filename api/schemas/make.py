@@ -57,6 +57,7 @@ class MakeSummary(BaseModel):
     fit_outcome: Optional[str] = None
     would_remake: bool
     rating: Optional[float] = None
+    archived: bool = False
     created_at: datetime
     project: Optional[_ProjectRef] = None
     cover_photo_url: Optional[str] = None
@@ -75,6 +76,7 @@ class MakeRead(BaseModel):
     care_outcome: Optional[str] = None
     lessons_learned: Optional[str] = None
     rating: Optional[float] = None
+    archived: bool = False
     project: Optional[_ProjectRef] = None
     pattern: Optional[_PatternRef] = None
     fabric: Optional[_FabricRef] = None

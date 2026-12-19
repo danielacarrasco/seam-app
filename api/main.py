@@ -29,7 +29,7 @@ def _ensure_columns():
     deployment doesn't require dropping the database.
     """
     desired = {
-        "makes": {"rating": "FLOAT"},
+        "makes": {"rating": "FLOAT", "archived": "BOOLEAN NOT NULL DEFAULT 0"},
         "fabrics": {"wishlist": "BOOLEAN NOT NULL DEFAULT 0"},
     }
     inspector = inspect(engine)

@@ -47,7 +47,7 @@ def list_patterns(
             p for p in patterns
             if any(m.would_remake == would_remake for m in p.makes)
         ]
-    return patterns
+    return [_serialize(p) for p in patterns]
 
 
 @router.post("/", response_model=PatternRead, status_code=status.HTTP_201_CREATED)

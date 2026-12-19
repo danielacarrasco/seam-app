@@ -37,6 +37,7 @@ class Make(Base):
     care_outcome = Column(Text)
     lessons_learned = Column(Text)
     rating = Column(Float)
+    archived = Column(Boolean, default=False, nullable=False)
 
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(

@@ -44,9 +44,10 @@ def list_makes(
     fit_outcome: Optional[str] = None,
     would_remake: Optional[bool] = None,
     year: Optional[int] = None,
+    archived: bool = False,
     db: Session = Depends(get_db),
 ):
-    q = db.query(Make)
+    q = db.query(Make).filter(Make.archived == archived)
     if pattern_id is not None:
         q = q.filter(Make.pattern_id == pattern_id)
     if fit_outcome:
@@ -101,6 +102,28 @@ def update_make(make_id: int, payload: MakeUpdate, db: Session = Depends(get_db)
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"Make {make_id} not found")
     for field, value in payload.model_dump(exclude_unset=True).items():
         setattr(make, field, value)
+    db.commit()
+    db.refresh(make)
+    return make
+
+
+@router.post("/{make_id}/archive", response_model=MakeRead)
+def archive_make(make_id: int, db: Session = Depends(get_db)):
+    make = db.get(Make, make_id)
+    if not make:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Make {make_id} not found")
+    make.archived = True
+    db.commit()
+    db.refresh(make)
+    return make
+
+
+@router.post("/{make_id}/unarchive", response_model=MakeRead)
+def unarchive_make(make_id: int, db: Session = Depends(get_db)):
+    make = db.get(Make, make_id)
+    if not make:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Make {make_id} not found")
+    make.archived = False
     db.commit()
     db.refresh(make)
     return make

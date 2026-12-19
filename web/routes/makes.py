@@ -9,6 +9,9 @@ API = os.getenv("API_BASE_URL", "http://localhost:8000")
 @bp.route("/")
 def index():
     params = {k: v for k, v in request.args.items() if v}
+    # Default to active (non-archived) makes unless explicitly viewing archived.
+    if "archived" not in params:
+        params["archived"] = "false"
     resp = requests.get(f"{API}/makes/", params=params)
     makes = resp.json() if resp.ok else []
     insights_resp = requests.get(f"{API}/makes/insights/summary")
@@ -89,6 +92,20 @@ def update(make_id):
         return redirect(url_for("makes.detail", make_id=make_id))
     flash("Something went wrong.", "error")
     return redirect(url_for("makes.edit", make_id=make_id))
+
+
+@bp.route("/<int:make_id>/archive", methods=["POST"])
+def archive(make_id):
+    requests.post(f"{API}/makes/{make_id}/archive")
+    flash("Make archived.", "success")
+    return redirect(url_for("makes.index"))
+
+
+@bp.route("/<int:make_id>/unarchive", methods=["POST"])
+def unarchive(make_id):
+    requests.post(f"{API}/makes/{make_id}/unarchive")
+    flash("Make restored.", "success")
+    return redirect(url_for("makes.detail", make_id=make_id))
 
 
 @bp.route("/<int:make_id>/delete", methods=["POST"])
