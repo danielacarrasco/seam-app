@@ -4,7 +4,19 @@
 <div class="form-page">
   <p class="breadcrumb"><a href="{{ url_for('patterns.detail', pattern_id=pattern.id) }}">← {{ pattern.pattern_name }}</a></p>
   <h1 class="page-title">Edit pattern</h1>
-  <form method="post" action="{{ url_for('patterns.update', pattern_id=pattern.id) }}" class="form">
+  <form method="post" action="{{ url_for('patterns.update', pattern_id=pattern.id) }}" class="form" enctype="multipart/form-data">
+    <div class="form__field">
+      <span class="form__label">Envelope image</span>
+      <div class="photo-upload">
+        <input type="file" name="image" id="edit_image" accept="image/*" class="photo-upload__input" aria-label="Envelope image" />
+        <label for="edit_image" class="photo-upload__label">
+          {% if pattern.image_url %}Replace image{% else %}Add an image{% endif %}
+        </label>
+      </div>
+      {% if pattern.image_url %}
+      <img src="{{ pattern.image_url }}" alt="{{ pattern.pattern_name }}" style="margin-top:8px;max-height:120px;border-radius:6px;object-fit:contain;" />
+      {% endif %}
+    </div>
     <div class="form__row">
       <div class="form__field">
         <label class="form__label" for="brand">Brand</label>
