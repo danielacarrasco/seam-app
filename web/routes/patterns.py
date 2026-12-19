@@ -101,6 +101,12 @@ def update(pattern_id):
     data = {k: v for k, v in request.form.items() if v and k != "csrf_token"}
     resp = requests.patch(f"{API}/patterns/{pattern_id}", json=data)
     if resp.ok:
+        if "image" in request.files and request.files["image"].filename:
+            img = request.files["image"]
+            requests.post(
+                f"{API}/patterns/{pattern_id}/image",
+                files={"file": (img.filename, img.stream, img.content_type)},
+            )
         flash("Pattern updated.", "success")
         return redirect(url_for("patterns.detail", pattern_id=pattern_id))
     flash("Something went wrong.", "error")
