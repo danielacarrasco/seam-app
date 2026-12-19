@@ -31,8 +31,10 @@ class PatternSummary(BaseModel):
     id: int
     pattern_name: str
     brand: Optional[str] = None
+    pattern_number: Optional[str] = None
     garment_type: Optional[str] = None
     previously_used: bool
+    image_url: Optional[str] = None
 
 
 class PatternRead(BaseModel):

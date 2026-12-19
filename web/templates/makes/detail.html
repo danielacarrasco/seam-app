@@ -15,6 +15,15 @@
     </div>
     <div class="detail-page__actions">
       <a href="{{ url_for('makes.edit', make_id=make.id) }}" class="btn btn--secondary">Edit</a>
+      {% if make.archived %}
+      <form method="post" action="{{ url_for('makes.unarchive', make_id=make.id) }}">
+        <button type="submit" class="btn btn--secondary">Restore</button>
+      </form>
+      {% else %}
+      <form method="post" action="{{ url_for('makes.archive', make_id=make.id) }}" onsubmit="return confirm('Archive this make? It will be hidden from your main list.')">
+        <button type="submit" class="btn btn--secondary">Archive</button>
+      </form>
+      {% endif %}
       <form method="post" action="{{ url_for('makes.delete', make_id=make.id) }}" onsubmit="return confirm('Delete this make?')">
         <button type="submit" class="btn btn--danger">Delete</button>
       </form>

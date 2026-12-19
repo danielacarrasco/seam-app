@@ -3,7 +3,14 @@
 {% block content %}
 <div class="page-header">
   <h1 class="page-title">Makes</h1>
-  <a href="{{ url_for('makes.new') }}" class="btn btn--primary">+ Archive make</a>
+  <div class="page-header__actions">
+    {% if filters.get('archived') == 'true' %}
+    <a href="{{ url_for('makes.index') }}" class="btn btn--ghost">← Active makes</a>
+    {% else %}
+    <a href="{{ url_for('makes.index', archived='true') }}" class="btn btn--ghost">Archived</a>
+    <a href="{{ url_for('makes.new') }}" class="btn btn--primary">+ Archive make</a>
+    {% endif %}
+  </div>
 </div>
 
 {% if insights %}
