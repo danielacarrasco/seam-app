@@ -1,6 +1,6 @@
 from datetime import date, datetime
 from typing import List, Optional
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class FabricBase(BaseModel):
@@ -70,6 +70,11 @@ class FabricRead(BaseModel):
     cost: Optional[str] = None
     date_acquired: Optional[date] = None
     suitable_garment_types: List[str] = Field(default_factory=list)
+
+    @field_validator("cost", mode="before")
+    @classmethod
+    def _coerce_cost(cls, v):
+        return None if v is None else str(v)
     notes: Optional[str] = None
     photo_url: Optional[str] = None
     reserved: bool
